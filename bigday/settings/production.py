@@ -36,3 +36,14 @@ AWS_SES_ACCESS_KEY_ID = get_env_var("AWS_SES_ACCESS_KEY_ID")
 AWS_SES_SECRET_ACCESS_KEY = get_env_var("AWS_SES_SECRET_ACCESS_KEY")
 AWS_SES_REGION_NAME = get_env_var("AWS_SES_REGION_NAME")
 AWS_SES_REGION_ENDPOINT = get_env_var("AWS_SES_REGION_ENDPOINT")
+
+# --- Static files served by WhiteNoise (containerized deploy; no separate static server) ---
+# Insert WhiteNoise immediately after SecurityMiddleware (index 0 in base.MIDDLEWARE).
+MIDDLEWARE = MIDDLEWARE[:1] + ["whitenoise.middleware.WhiteNoiseMiddleware"] + MIDDLEWARE[1:]
+STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
+
+# --- Behind the Caddy reverse proxy (TLS terminated upstream) ---
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+CSRF_TRUSTED_ORIGINS = [f"https://{get_env_var('DOMAIN')}"]
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True

@@ -16,3 +16,8 @@ guests/static/save-the-date/images/archive/
 notes.txt
 .env
 notes.md
+
+# Container runtime / backups (never commit DB dumps — they contain guest data)
+backups/
+*.dump
+docker-compose.override.yml
